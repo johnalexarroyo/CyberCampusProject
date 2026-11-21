@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CyberCampus — Digital Security for Students (Sprint 1 Increment)</title>
-  <meta name="description" content="Interactive digital security educational module for university students - Sprint 1 Increment.">
+  <title>CyberCampus — Digital Security for Students (Sprint 2 Increment)</title>
+  <meta name="description" content="Interactive digital security educational module for university students - Sprint 2 Increment.">
 
   <!-- ======================================================= -->
   <!-- 1. GLOBAL STYLES & CSS VARIABLES                        -->
@@ -232,6 +232,11 @@
       color: #06101d;
       background: linear-gradient(135deg, var(--cyan), #a3f3ff);
       box-shadow: 0 10px 30px #4de3ff22;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
     }
 
     .btn.secondary {
@@ -366,8 +371,8 @@
     }
 
     .lessonHead h2 {
-      font-size: clamp(30px, 5vw, 48px);
-      line-height: 1.03;
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.05;
       margin: 3px 0 7px;
     }
 
@@ -415,7 +420,7 @@
       max-height: 310px;
     }
 
-    /* Flip Cards */
+    /* Flip Cards (Module 01) */
     .interaction {
       margin-top: 18px;
       padding: 23px;
@@ -530,6 +535,222 @@
       border: 0;
     }
 
+    /* Choice Grid & Feedback */
+    .choiceGrid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice {
+      border: 1px solid var(--line);
+      background: #ffffff05;
+      color: var(--text);
+      padding: 13px 15px;
+      border-radius: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .choice:hover {
+      border-color: #4de3ff66;
+      background: #4de3ff08;
+    }
+
+    .choice.chosen {
+      border-color: var(--cyan);
+      background: #4de3ff18;
+    }
+
+    .choice.correct {
+      border-color: #53e6a8;
+      background: #53e6a815;
+    }
+
+    .choice.wrong {
+      border-color: #ff647c;
+      background: #ff647c12;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      min-height: 22px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .feedback.success {
+      color: var(--green);
+    }
+
+    .feedback.danger {
+      color: var(--red);
+    }
+
+    /* Chat Simulator Styles (Sprint 2 - Module 02A) */
+    .chatShell {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #07101f;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .chatTop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 18px;
+      background: #0d1a30;
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chatSender {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .chatDot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+    }
+
+    .chatStream {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .bubble {
+      max-width: 85%;
+      padding: 13px 16px;
+      border-radius: 15px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .bubble.incoming {
+      background: #151c30;
+      border: 1px solid #ff647c55;
+      color: var(--text);
+      justify-self: start;
+      border-top-left-radius: 4px;
+    }
+
+    .bubble.outgoing {
+      background: #0d2b38;
+      border: 1px solid #4de3ff55;
+      color: #eef5ff;
+      justify-self: end;
+      border-top-right-radius: 4px;
+    }
+
+    .bubble.system {
+      max-width: 100%;
+      justify-self: stretch;
+      background: #0c2224;
+      border: 1px solid #53e6a866;
+      color: #d6fff0;
+      font-size: 13px;
+    }
+
+    .bubble.system.warn {
+      background: #26121d;
+      border-color: #ff647c66;
+      color: #ffd8df;
+    }
+
+    .fakeLink {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #ff647c22;
+      color: #ff99a8;
+      font-family: monospace;
+      font-size: 12px;
+      border: 1px dashed #ff647c66;
+    }
+
+    .chatActions {
+      padding: 16px 18px;
+      border-top: 1px solid var(--line);
+      background: #0a1426;
+    }
+
+    /* Knowledge Check (Module 02B) */
+    .quizBlock {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      background: #081224;
+      margin-bottom: 16px;
+    }
+
+    .quizBlock h4 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .score {
+      text-align: center;
+      padding: 26px;
+      border-radius: 18px;
+      background: #0c1b2f;
+      border: 1px solid #4de3ff33;
+    }
+
+    .scoreNum {
+      font-size: 54px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    /* Recommendations & Credits */
+    .creditsGrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .creditCard {
+      padding: 22px;
+    }
+
+    .creditCard a {
+      color: #8eefff;
+    }
+
+    .citation {
+      font-size: 13px;
+      padding: 12px 0;
+      border-bottom: 1px solid #ffffff0d;
+    }
+
+    .citation:last-child {
+      border: 0;
+    }
+
+    .notice {
+      border: 1px solid #ffd16644;
+      background: #ffd1660a;
+      color: #e9d79e;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
     /* Toast Notification */
     .toast {
       position: fixed;
@@ -553,7 +774,8 @@
     /* Mobile First Adjustments */
     @media(max-width:850px) {
       .hero,
-      .lessonLayout {
+      .lessonLayout,
+      .creditsGrid {
         grid-template-columns: 1fr;
       }
       .hero {
@@ -569,7 +791,7 @@
         grid-template-columns: 1fr 1fr;
       }
       .progressWrap {
-        width: 135px;
+        width: 140px;
       }
       .cards {
         grid-template-columns: 1fr;
@@ -586,6 +808,9 @@
       }
       .contentPanel {
         padding: 20px;
+      }
+      .bubble {
+        max-width: 96%;
       }
     }
   </style>
@@ -610,7 +835,7 @@
         <div class="navgrow"></div>
         <div class="progressWrap">
           <div class="progressTop">
-            <span id="progressLabel">0 / 3 concepts</span>
+            <span id="progressLabel">Sprint 2 Increment</span>
             <span id="progressPct">0%</span>
           </div>
           <div class="bar">
@@ -628,20 +853,20 @@
       <section class="screen active" id="home">
         <div class="hero">
           <div>
-            <span class="eyebrow">● Sprint 1 Increment · Mobile First</span>
+            <span class="eyebrow">● Sprint 2 Increment · Mobile First</span>
             <h1>
               <span class="gradient">Cybersecurity</span><br>
               <span>starts with you.</span>
             </h1>
             <p>
-              <strong>Learning Objective:</strong> Introduce first-year undergraduate students to essential digital security habits, enabling them to identify threat vectors, vulnerabilities, and everyday digital risks across university platforms.
+              <strong>Learning Objective:</strong> Introduce first-year undergraduate students to essential digital security habits, enabling them to identify threat vectors, defend against phishing scams, enforce multifactor authentication (MFA), and protect personal information across university platforms.
             </p>
             <div class="actions">
-              <button class="btn" onclick="go('video-intro')">Start Sprint 1 Flow →</button>
+              <button class="btn" onclick="go('video-intro')">Start Course Flow →</button>
               <button class="btn secondary" onclick="go('map')">View Content Map</button>
             </div>
             <p class="muted" style="font-size:12px;margin-top:18px">
-              Target duration: Under 8 Minutes · Accessible Captions Included
+              Target duration: Under 8 Minutes · Accessible Captions & Immediate Feedback Included
             </p>
           </div>
           <div class="heroArt">
@@ -663,21 +888,21 @@
             <div>
               <span class="eyebrow">Content Architecture</span>
               <h2>Project Roadmap</h2>
-              <p>Sprint 1 increment activates Module 01 foundations and initial multimedia onboarding.</p>
+              <p>Sprint 2 increment activates Module 01 foundations, the Module 02 Phishing Chat Simulator, and the Knowledge Check evaluation.</p>
             </div>
           </div>
           <div class="moduleMap">
             <div class="mapItem activeIncrement">
               <b>01 · Foundations</b>
-              <span>Active in Sprint 1 ✓</span>
+              <span>Active Increment ✓</span>
             </div>
-            <div class="mapItem">
-              <b>02 · Accounts</b>
-              <span>Sprint 2 Backlog</span>
+            <div class="mapItem activeIncrement">
+              <b>02 · Phishing Simulation</b>
+              <span>Active in Sprint 2 ✓</span>
             </div>
-            <div class="mapItem">
-              <b>03 · Phishing</b>
-              <span>Sprint 2 Backlog</span>
+            <div class="mapItem activeIncrement">
+              <b>03 · Knowledge Check</b>
+              <span>Active in Sprint 2 ✓</span>
             </div>
             <div class="mapItem">
               <b>04 · Devices</b>
@@ -698,7 +923,7 @@
         <div class="lessonHead">
           <div class="lessonNum">🎬</div>
           <div>
-            <span class="eyebrow">Multimedia Resource 1 · Sprint 1</span>
+            <span class="eyebrow">Multimedia Resource 1 · Audiovisual Briefing</span>
             <h2>Introduction to Digital Security</h2>
             <p class="muted">Review this audiovisual briefing on phishing and authentication attacks before proceeding.</p>
           </div>
@@ -716,7 +941,7 @@
             </div>
           </div>
           <p class="source" style="margin-top: 15px;">
-            Complies with Appendix 3 requirement: Audiovisual content includes closed captions (CC).
+            Complies with Appendix 3 requirement: Audiovisual content includes verified English closed captions (CC).
           </p>
         </div>
 
@@ -727,7 +952,7 @@
       </section>
 
       <!-- ======================================================= -->
-      <!-- 5. ONE COMPLETE LEARNING SECTION: MODULE 01             -->
+      <!-- 5. MODULE 01: FOUNDATIONS                               -->
       <!-- ======================================================= -->
       <section class="screen" id="m1b">
         <div class="lessonHead">
@@ -805,28 +1030,208 @@
         </div>
         <div class="footerNav">
           <button class="btn secondary" onclick="go('video-intro')">← Video Resource</button>
-          <button class="btn" onclick="finishSprint1()">Complete Sprint 1 Increment ✓</button>
+          <button class="btn" onclick="finishM1()">Start Module 02 (Phishing Simulator) →</button>
         </div>
       </section>
 
       <!-- ======================================================= -->
-      <!-- 6. SPRINT 1 INCREMENT COMPLETION MODAL/PANEL            -->
+      <!-- 6. MODULE 02A: INTERACTIVE PHISHING SIMULATION          -->
       <!-- ======================================================= -->
-      <section class="screen" id="s1-summary">
-        <div class="sectionTitle">
+      <section class="screen" id="m2a">
+        <div class="lessonHead">
+          <div class="lessonNum">02A</div>
           <div>
-            <span class="eyebrow">Sprint 1 Review</span>
-            <h2>First Module Operational</h2>
-            <p>All three core cybersecurity concepts in Module 01 have been explored.</p>
+            <span class="eyebrow">Module 2 · Interactive Phishing Simulation</span>
+            <h2>Protect your passwords from Phishing attempts</h2>
           </div>
         </div>
-        <div class="panel contentPanel" style="text-align: center; padding: 40px 20px;">
-          <h3 style="color: var(--green); font-size: 26px;">Increment Reviewable & Complete</h3>
-          <p style="max-width: 600px; margin: 15px auto; color: var(--muted);">
-            This Sprint 1 build delivers the welcome screen, explicit learning objective, 5-module content architecture map, captioned audiovisual briefing, and interactive Module 01 concept cards with proportional progress tracking.
-          </p>
-          <div style="margin-top: 30px;">
-            <button class="btn" onclick="go('home')">Return to Start</button>
+        <div class="lessonLayout">
+          <article class="panel contentPanel">
+            <h3>Strong Passwords & Scam Detection</h3>
+            <p>
+              NIST recommends passphrases of at least 15 characters and avoiding password reuse. However, attackers deploy phishing messages loaded with artificial urgency and spoofed links to capture your credentials regardless of password strength.
+            </p>
+            <p>
+              In the interactive chat simulator below, analyze each incoming message and make the safe decision to safeguard your campus account.
+            </p>
+            <div class="source">Source: NIST SP 800-63B; CISA Recognize & Report Phishing.</div>
+          </article>
+          <aside class="panel illustration">
+            <svg viewBox="0 0 500 330" fill="none">
+              <rect x="45" y="38" width="410" height="254" rx="24" fill="#0c172b" stroke="#8d7cff" stroke-width="3"/>
+              <circle cx="80" cy="66" r="6" fill="#ff647c"/><circle cx="98" cy="66" r="6" fill="#ffd166"/><circle cx="116" cy="66" r="6" fill="#53e6a8"/>
+              <text x="255" y="70" fill="#9db0c9" font-size="12" font-weight="700" text-anchor="middle">PASSWORD MANAGER · NIST 15+</text>
+              <rect x="75" y="92" width="350" height="54" rx="12" fill="#181224" stroke="#ff647c" stroke-opacity=".6" stroke-width="2"/>
+              <circle cx="105" cy="119" r="13" fill="#ff647c" fill-opacity=".2"/>
+              <path d="M99 113l12 12M111 113l-12 12" stroke="#ff647c" stroke-width="3" stroke-linecap="round"/>
+              <text x="132" y="116" fill="#ff647c" font-size="13" font-weight="800" font-family="monospace">12345678</text>
+              <text x="132" y="133" fill="#9db0c9" font-size="11">8 characters · Vulnerable</text>
+              <rect x="335" y="106" width="72" height="24" rx="8" fill="#ff647c" fill-opacity=".2"/>
+              <text x="371" y="122" fill="#ff647c" font-size="11" font-weight="800" text-anchor="middle">WEAK</text>
+              <rect x="75" y="162" width="350" height="72" rx="14" fill="#071a26" stroke="#53e6a8" stroke-width="2.5"/>
+              <circle cx="105" cy="198" r="15" fill="#53e6a8" fill-opacity=".2"/>
+              <path d="M98 198l5 5 11-11" stroke="#53e6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="132" y="192" fill="#4de3ff" font-size="14" font-weight="800" font-family="monospace">Sun-River-Coffee-2026!</text>
+              <text x="132" y="213" fill="#53e6a8" font-size="11" font-weight="700">22 characters · Easy-to-remember passphrase</text>
+              <rect x="342" y="182" width="68" height="28" rx="9" fill="#53e6a8" fill-opacity=".2" stroke="#53e6a8"/>
+              <text x="376" y="200" fill="#53e6a8" font-size="12" font-weight="900" text-anchor="middle">15+ OK</text>
+              <rect x="75" y="252" width="110" height="10" rx="5" fill="#53e6a8"/>
+              <rect x="195" y="252" width="110" height="10" rx="5" fill="#53e6a8"/>
+              <rect x="315" y="252" width="110" height="10" rx="5" fill="#4de3ff"/>
+            </svg>
+          </aside>
+        </div>
+
+        <div class="panel interaction">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <h3 style="margin:0">Phishing Chat Simulator: make 3 safe decisions</h3>
+            <span class="cardBadge" id="chatStepBadge">1 / 3</span>
+          </div>
+          <div class="chatShell">
+            <div class="chatTop">
+              <div class="chatSender">
+                <span class="chatDot"></span>
+                <span>Campus Support (External sender: support@fake-uni-alert.xyz)</span>
+              </div>
+              <button class="btn secondary" style="padding:6px 11px;font-size:12px" onclick="resetChat()">Reset chat</button>
+            </div>
+            <div class="chatStream" id="chatStream"></div>
+            <div class="chatActions">
+              <div class="choiceGrid" id="chatChoices"></div>
+              <div class="feedback" id="fb-chat"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footerNav">
+          <button class="btn secondary" onclick="go('m1b')">← Module 01</button>
+          <button class="btn" onclick="finishM2A()">Start Module 02B (Knowledge Check) →</button>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 7. MODULE 02B: EVALUATION & DYNAMIC SCORING             -->
+      <!-- ======================================================= -->
+      <section class="screen" id="m2b">
+        <div class="lessonHead">
+          <div class="lessonNum">02B</div>
+          <div>
+            <span class="eyebrow">Module 2 · Evaluation & Feedback</span>
+            <h2>MFA & Knowledge Check Evaluation</h2>
+          </div>
+        </div>
+        <div class="lessonLayout">
+          <article class="panel contentPanel">
+            <h3>Multifactor Authentication & Safe Habits</h3>
+            <p>
+              Multifactor authentication (MFA) adds a vital second barrier: something you know (password), something you have (authenticator app/hardware token), or something you are (biometrics).
+            </p>
+            <p>
+              Never share your one-time MFA codes or personal records across unauthorized chat or email channels. Complete the 3 evaluation questions below to test your mastery.
+            </p>
+            <div class="source">Sources: NIST MFA; CISA Secure Our World; FTC.</div>
+          </article>
+          <aside class="panel illustration">
+            <svg viewBox="0 0 500 330" fill="none">
+              <path class="svgFlow" d="M180 81L250 135M180 165L250 165M180 249L250 195" stroke="#4de3ff" stroke-width="3"/>
+              <polygon points="248,134 237,131 241,141" fill="#4de3ff"/>
+              <polygon points="248,165 238,159 238,171" fill="#4de3ff"/>
+              <polygon points="248,196 241,189 237,199" fill="#4de3ff"/>
+              <g transform="translate(28,50)">
+                <rect width="150" height="62" rx="14" fill="#0d1b31" stroke="#4de3ff" stroke-width="2.5"/>
+                <circle cx="32" cy="31" r="16" fill="#4de3ff" fill-opacity=".18"/>
+                <text x="32" y="36" fill="#4de3ff" font-size="14" font-weight="900" text-anchor="middle">***</text>
+                <text x="96" y="27" fill="#eef5ff" font-size="12" font-weight="800" text-anchor="middle">1. KNOW</text>
+                <text x="96" y="45" fill="#9db0c9" font-size="11" text-anchor="middle">Password</text>
+              </g>
+              <g transform="translate(28,134)">
+                <rect width="150" height="62" rx="14" fill="#0d1b31" stroke="#53e6a8" stroke-width="2.5"/>
+                <circle cx="32" cy="31" r="16" fill="#53e6a8" fill-opacity=".18"/>
+                <rect x="26" y="21" width="12" height="20" rx="3" stroke="#53e6a8" stroke-width="2"/>
+                <text x="96" y="27" fill="#eef5ff" font-size="12" font-weight="800" text-anchor="middle">2. HAVE</text>
+                <text x="96" y="45" fill="#9db0c9" font-size="11" text-anchor="middle">App / Token</text>
+              </g>
+              <g transform="translate(28,218)">
+                <rect width="150" height="62" rx="14" fill="#0d1b31" stroke="#8d7cff" stroke-width="2.5"/>
+                <circle cx="32" cy="31" r="16" fill="#8d7cff" fill-opacity=".18"/>
+                <path d="M26 34c0-5 3-9 6-9s6 4 6 9M29 36c0-3 1.5-5 3-5s3 2 3 5" stroke="#8d7cff" stroke-width="1.8" stroke-linecap="round"/>
+                <text x="96" y="27" fill="#eef5ff" font-size="12" font-weight="800" text-anchor="middle">3. ARE</text>
+                <text x="96" y="45" fill="#9db0c9" font-size="11" text-anchor="middle">Biometrics</text>
+              </g>
+              <g transform="translate(255,38)">
+                <rect width="215" height="254" rx="28" fill="#081326" stroke="#53e6a8" stroke-width="3.5"/>
+                <rect x="75" y="14" width="65" height="6" rx="3" fill="#203b5d"/>
+                <circle cx="107" cy="72" r="28" fill="#53e6a8" fill-opacity=".15" stroke="#53e6a8" stroke-width="2.5"/>
+                <path d="M96 72l8 8 16-16" stroke="#53e6a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="107" y="122" fill="#9db0c9" font-size="11" font-weight="700" text-anchor="middle">AUTHENTICATOR CODE</text>
+                <rect x="25" y="135" width="165" height="52" rx="12" fill="#0d2238" stroke="#4de3ff" stroke-width="2"/>
+                <text x="107" y="168" fill="#4de3ff" font-size="24" font-weight="900" font-family="monospace" letter-spacing="3" text-anchor="middle">482 910</text>
+                <rect x="35" y="206" width="145" height="24" rx="12" fill="#53e6a8" fill-opacity=".2"/>
+                <text x="107" y="222" fill="#53e6a8" font-size="11" font-weight="800" text-anchor="middle">VERIFIED ACCESS · MFA</text>
+              </g>
+            </svg>
+          </aside>
+        </div>
+
+        <div class="panel interaction">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+            <h3 style="margin:0">Knowledge Check Evaluation & Dynamic Scoring</h3>
+            <span class="cardBadge" id="m2QuizBadge">0 / 3 correct</span>
+          </div>
+          <div id="m2QuizContainer"></div>
+          <div class="panel score" id="m2ScoreBox" style="display:none;margin-top:16px"></div>
+        </div>
+
+        <div class="footerNav">
+          <button class="btn secondary" onclick="go('m2a')">← Module 02A (Chat)</button>
+          <button class="btn" onclick="finishM2B()">Recommendations & Credits →</button>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 8. SPRINT 2 COMPLETION, RECOMMENDATIONS & CREDITS       -->
+      <!-- ======================================================= -->
+      <section class="screen" id="credits">
+        <div class="sectionTitle">
+          <div>
+            <span class="eyebrow">Sprint 2 Review & Recommendations</span>
+            <h2>Recommendations, Support & References</h2>
+            <p>Summary of institutional security best practices, IT help desk contacts, and official sources in APA 7 format.</p>
+          </div>
+        </div>
+
+        <div class="creditsGrid">
+          <div class="panel creditCard">
+            <h3>Institutional Sources</h3>
+            <div class="citation"><b>NIST.</b> <em>How Do I Create a Good Password?</em> (2025). <a href="https://www.nist.gov/cybersecurity-and-privacy/how-do-i-create-good-password" target="_blank" rel="noopener">nist.gov</a></div>
+            <div class="citation"><b>NIST.</b> <em>Multi-Factor Authentication.</em> Updated 2026. <a href="https://www.nist.gov/itl/smallbusinesscyber/guidance-topic/multi-factor-authentication" target="_blank" rel="noopener">nist.gov</a></div>
+            <div class="citation"><b>NIST.</b> <em>SP 800-63B Digital Identity Guidelines.</em> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">pages.nist.gov</a></div>
+            <div class="citation"><b>CISA.</b> <em>Secure Our World: Turn on MFA.</em> <a href="https://www.cisa.gov/secure-our-world/turn-mfa" target="_blank" rel="noopener">cisa.gov</a></div>
+            <div class="citation"><b>FTC.</b> <em>What are the signs of a scam?</em> (2025). <a href="https://consumer.ftc.gov/consumer-alerts/2025/03/what-are-signs-scam" target="_blank" rel="noopener">consumer.ftc.gov</a></div>
+            <div class="citation"><b>OWASP.</b> <em>Top 10:2025.</em> <a href="https://top10.owasp.org/2025/" target="_blank" rel="noopener">owasp.org</a></div>
+          </div>
+
+          <div class="panel creditCard">
+            <h3>Key Recommendations & Help Desk</h3>
+            <ul>
+              <li>Use 15+ character passphrases and enable MFA on all university portals.</li>
+              <li>Pause and verify through official channels before opening unexpected links or rushed alerts.</li>
+              <li>Never share MFA codes, temporary tokens, or sensitive personal data via chat or email.</li>
+              <li><strong>University IT Help Desk:</strong> Report suspicious emails, phishing links, or compromised credentials immediately to your campus security center.</li>
+            </ul>
+            <div class="notice">
+              Educational module built for first-year undergraduates. Developed under Scrum agile methodology adhering strictly to the global 8-minute maximum duration constraint.
+            </div>
+            <h4 style="margin-top:20px">APA 7 References</h4>
+            <p class="muted" style="font-size:12px">
+              National Institute of Standards and Technology. (2025). <em>How do I create a good password?</em> U.S. Department of Commerce.<br>
+              Cybersecurity and Infrastructure Security Agency. (n.d.). <em>Secure Our World.</em> CISA.<br>
+              Federal Trade Commission. (2025). <em>What are the signs of a scam?</em> FTC.
+            </p>
+            <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn secondary" onclick="go('m2b')">← Back to Module 02B</button>
+              <button class="btn" onclick="go('home')">Return to Start</button>
+            </div>
           </div>
         </div>
       </section>
@@ -837,12 +1242,14 @@
   </div>
 
   <!-- ======================================================= -->
-  <!-- 7. SPRINT 1 JAVASCRIPT LOGIC                            -->
+  <!-- 9. SPRINT 2 JAVASCRIPT LOGIC                            -->
   <!-- ======================================================= -->
   <script>
-    const totalCards = 3;
+    /* Milestone tracking across the user flow */
     const exploredCards = new Set();
     let m1Completed = false;
+    let m2aCompleted = false;
+    let m2bCompleted = false;
 
     function go(id) {
       if (id === 'map') {
@@ -856,35 +1263,24 @@
       if (target) target.classList.add('active');
       
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (id === 'm2a') renderChat();
+      if (id === 'm2b') renderM2Quiz();
     }
 
-    function flipCard(cardEl, cardId) {
-      cardEl.classList.toggle('flipped');
-      cardEl.classList.add('explored');
-      exploredCards.add(cardId);
+    function updateGlobalProgress() {
+      let score = 0;
+      // Module 1 cards contribute up to 33%
+      score += Math.round((exploredCards.size / 3) * 33);
+      // Module 2A chat contributes 33%
+      if (m2aCompleted) score += 33;
+      // Module 2B quiz contributes 34%
+      if (m2bCompleted) score += 34;
 
-      const count = exploredCards.size;
-      const pct = Math.round((count / totalCards) * 100);
-
-      document.getElementById('progressBar').style.width = pct + '%';
-      document.getElementById('progressPct').textContent = pct + '%';
-      document.getElementById('progressLabel').textContent = count + ' / ' + totalCards + ' concepts';
-      document.getElementById('cardCounter').textContent = count + ' / ' + totalCards + ' explored';
-
-      if (count === totalCards && !m1Completed) {
-        m1Completed = true;
-        toast('Module 01 Completed: All 3 Concepts Explored ✓');
-      } else if (!m1Completed) {
-        toast('Concept ' + count + ' of ' + totalCards + ' explored');
-      }
-    }
-
-    function finishSprint1() {
-      if (exploredCards.size < totalCards) {
-        toast('Please explore all 3 concept cards (' + exploredCards.size + '/3) before finishing.');
-        return;
-      }
-      go('s1-summary');
+      if (score > 100) score = 100;
+      document.getElementById('progressBar').style.width = score + '%';
+      document.getElementById('progressPct').textContent = score + '%';
+      document.getElementById('progressLabel').textContent = score === 100 ? 'Increment Complete ✓' : score + '% completed';
     }
 
     function toast(text) {
@@ -892,6 +1288,300 @@
       el.textContent = text;
       el.classList.add('show');
       setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* --- MODULE 01 LOGIC (FLIP CARDS) --- */
+    function flipCard(cardEl, cardId) {
+      cardEl.classList.toggle('flipped');
+      cardEl.classList.add('explored');
+      exploredCards.add(cardId);
+
+      const count = exploredCards.size;
+      document.getElementById('cardCounter').textContent = count + ' / 3 explored';
+      updateGlobalProgress();
+
+      if (count === 3 && !m1Completed) {
+        m1Completed = true;
+        toast('Module 01 Complete: All 3 Concepts Explored ✓');
+      } else if (!m1Completed) {
+        toast('Concept ' + count + ' of 3 explored');
+      }
+    }
+
+    function finishM1() {
+      if (exploredCards.size < 3) {
+        toast('Please explore all 3 concept cards (' + exploredCards.size + '/3) before proceeding.');
+        return;
+      }
+      go('m2a');
+    }
+
+    /* --- MODULE 02A LOGIC (PHISHING CHAT SIMULATOR) --- */
+    let chatStep = 0;
+    let chatHistory = [];
+    const chatScenarios = [
+      {
+        bot: 'URGENT! We detected unusual access to your university account. If you do not verify your password within 10 minutes, your campus enrollment will be suspended:',
+        link: 'http://uni-alerta-falsa.xyz/login-verify',
+        choices: [
+          {
+            text: 'I do not click; I spot the suspicious domain (.xyz) and verify by visiting the official portal directly.',
+            correct: true,
+            feedback: 'Correct decision! Artificial urgency and external domains (.xyz) are classic phishing red flags.'
+          },
+          {
+            text: 'I click immediately and enter my campus password to avoid suspension.',
+            correct: false,
+            feedback: 'Careful! Clicking links from unverified senders exposes your credentials to a spoofed harvest page.'
+          },
+          {
+            text: 'I reply to the message typing my username and current password.',
+            correct: false,
+            feedback: 'Critical risk! No legitimate IT support team will ever ask for your password via chat.'
+          }
+        ]
+      },
+      {
+        bot: 'I understand your caution. I am the on-duty IT technician. To cancel the suspension right here without clicking the link, send me the 6-digit MFA code that just arrived on your phone.',
+        link: '',
+        choices: [
+          {
+            text: 'I refuse to share the MFA code; legitimate support never asks for second-factor codes.',
+            correct: true,
+            feedback: 'Excellent! Your MFA code is strictly personal. Sharing it lets attackers bypass your second layer.'
+          },
+          {
+            text: 'I send the 6-digit code because they claim to be a university technician.',
+            correct: false,
+            feedback: 'Impersonation trap! Attackers pretend to be IT staff to intercept MFA codes in real time.'
+          },
+          {
+            text: 'I send a screenshot of my authenticator app.',
+            correct: false,
+            feedback: 'Danger! A screenshot reveals your active temporary token and compromises your account instantly.'
+          }
+        ]
+      },
+      {
+        bot: 'Final notice before deactivating your account: confirm your student ID number, date of birth, and personal phone number right here.',
+        link: '',
+        choices: [
+          {
+            text: 'I refuse to share personal data, close the chat, and report the phishing attempt to official IT support.',
+            correct: true,
+            feedback: 'Simulation completed! You paused, guarded personal data, and reported the incident correctly.'
+          },
+          {
+            text: 'I share those details because they are not asking for my password.',
+            correct: false,
+            feedback: 'Incorrect! Attackers use personal data for identity theft and to answer account recovery questions.'
+          },
+          {
+            text: 'I forward this chat to my classmates group so they can test the link.',
+            correct: false,
+            feedback: 'Avoid this! Forwarding malicious links without warning puts other students at risk.'
+          }
+        ]
+      }
+    ];
+
+    function renderChat() {
+      const stream = document.getElementById('chatStream');
+      const choicesEl = document.getElementById('chatChoices');
+      const badge = document.getElementById('chatStepBadge');
+      const fb = document.getElementById('fb-chat');
+      if (!stream || !choicesEl) return;
+
+      stream.innerHTML = '';
+      chatHistory.forEach(item => {
+        const sc = chatScenarios[item.step];
+        const botDiv = document.createElement('div');
+        botDiv.className = 'bubble incoming';
+        botDiv.innerHTML = '<div>' + sc.bot + '</div>' + (sc.link ? '<span class="fakeLink">' + sc.link + '</span>' : '');
+        stream.appendChild(botDiv);
+
+        const ch = sc.choices[item.choiceIdx];
+        const userDiv = document.createElement('div');
+        userDiv.className = 'bubble outgoing';
+        userDiv.textContent = ch.text;
+        stream.appendChild(userDiv);
+
+        const sysDiv = document.createElement('div');
+        sysDiv.className = 'bubble system' + (ch.correct ? '' : ' warn');
+        sysDiv.textContent = ch.feedback;
+        stream.appendChild(sysDiv);
+      });
+
+      if (chatStep < chatScenarios.length) {
+        const curr = chatScenarios[chatStep];
+        badge.textContent = (chatStep + 1) + ' / ' + chatScenarios.length;
+        const botDiv = document.createElement('div');
+        botDiv.className = 'bubble incoming';
+        botDiv.innerHTML = '<div>' + curr.bot + '</div>' + (curr.link ? '<span class="fakeLink">' + curr.link + '</span>' : '');
+        stream.appendChild(botDiv);
+
+        choicesEl.innerHTML = '';
+        curr.choices.forEach((c, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'choice';
+          btn.textContent = c.text;
+          btn.onclick = () => handleChatChoice(idx);
+          choicesEl.appendChild(btn);
+        });
+        fb.textContent = '';
+      } else {
+        badge.textContent = '3 / 3 ✓';
+        choicesEl.innerHTML = '';
+        fb.className = 'feedback success';
+        fb.textContent = 'Phishing Simulation successfully completed! You can proceed to the Knowledge Check.';
+      }
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function handleChatChoice(idx) {
+      const curr = chatScenarios[chatStep];
+      const picked = curr.choices[idx];
+      const fb = document.getElementById('fb-chat');
+      const buttons = [...document.querySelectorAll('#chatChoices .choice')];
+      buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+      if (picked.correct) {
+        buttons[idx].classList.add('correct');
+        chatHistory.push({ step: chatStep, choiceIdx: idx });
+        chatStep++;
+        if (chatStep === chatScenarios.length) {
+          m2aCompleted = true;
+          updateGlobalProgress();
+          toast('Phishing Simulation Passed ✓');
+        }
+        renderChat();
+      } else {
+        buttons[idx].classList.add('wrong');
+        fb.className = 'feedback danger';
+        fb.textContent = picked.feedback;
+      }
+    }
+
+    function resetChat() {
+      chatStep = 0;
+      chatHistory = [];
+      renderChat();
+    }
+
+    function finishM2A() {
+      if (!m2aCompleted) {
+        toast('Please complete all 3 safe choices in the phishing simulator before proceeding.');
+        return;
+      }
+      go('m2b');
+    }
+
+    /* --- MODULE 02B LOGIC (KNOWLEDGE CHECK & DYNAMIC SCORING) --- */
+    let m2Picks = [null, null, null];
+    const m2Questions = [
+      {
+        q: '1. According to the NIST and CISA guidelines reviewed in the module, what is the best combination to protect your university account?',
+        opts: [
+          { text: 'Use a unique passphrase of at least 15 characters and enable multifactor authentication (MFA).', correct: true, fb: 'Correct: a long passphrase (15+) combined with MFA blocks the vast majority of unauthorized access attempts.' },
+          { text: 'Use a short 8-character password and reuse it across all my social media accounts.', correct: false, fb: 'Incorrect: short, reused passwords make brute-force and credential-stuffing attacks easy.' },
+          { text: 'Write the password in a public chat so I do not forget it.', correct: false, fb: 'Incorrect: never expose credentials in open channels; use a password manager instead.' }
+        ]
+      },
+      {
+        q: '2. If you receive an urgent message asking you to click an external link or share your MFA code to avoid account suspension, what should you do?',
+        opts: [
+          { text: 'Pause, do not click or share the code, verify through an official channel, and report the message.', correct: true, fb: 'Correct: pausing when rushed and verifying through an independent channel stops the phishing attack.' },
+          { text: 'Send the MFA code quickly so my email is not suspended.', correct: false, fb: 'Incorrect: urgency is a psychological trap designed to make you hand over your second factor without thinking.' },
+          { text: 'Open the link on my phone because fake websites do not work on mobile devices.', correct: false, fb: 'Incorrect: phishing attacks target mobile devices just as effectively as desktop computers.' }
+        ]
+      },
+      {
+        q: '3. Why is it essential to protect your personal information (ID number, location, phone, and routines) in digital environments?',
+        opts: [
+          { text: 'Because attackers use that data to craft targeted social engineering scams and impersonate you.', correct: true, fb: 'Correct: limiting personal data exposure reduces the context available to scammers.' },
+          { text: 'It is not necessary to protect it as long as my password contains numbers.', correct: false, fb: 'Incorrect: personal data privacy complements password security and prevents targeted scams.' },
+          { text: 'Because sharing personal data speeds up the network connection.', correct: false, fb: 'Incorrect: oversharing sensitive data online only increases your risk of fraud.' }
+        ]
+      }
+    ];
+
+    function renderM2Quiz() {
+      const container = document.getElementById('m2QuizContainer');
+      const badge = document.getElementById('m2QuizBadge');
+      const scoreBox = document.getElementById('m2ScoreBox');
+      if (!container) return;
+
+      container.innerHTML = '';
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      m2Questions.forEach((item, qIdx) => {
+        const block = document.createElement('div');
+        block.className = 'quizBlock';
+        const title = document.createElement('h4');
+        title.textContent = item.q;
+        block.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = 'choiceGrid';
+
+        const fb = document.createElement('div');
+        fb.className = 'feedback';
+
+        item.opts.forEach((opt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'choice';
+          if (m2Picks[qIdx] === oIdx) {
+            answeredCount++;
+            if (opt.correct) {
+              btn.classList.add('correct');
+              correctCount++;
+              fb.className = 'feedback success';
+            } else {
+              btn.classList.add('wrong');
+              fb.className = 'feedback danger';
+            }
+            fb.textContent = opt.fb;
+          }
+          btn.textContent = opt.text;
+          btn.onclick = () => {
+            m2Picks[qIdx] = oIdx;
+            renderM2Quiz();
+          };
+          grid.appendChild(btn);
+        });
+
+        block.appendChild(grid);
+        block.appendChild(fb);
+        container.appendChild(block);
+      });
+
+      badge.textContent = correctCount + ' / ' + m2Questions.length + ' correct';
+
+      if (answeredCount > 0) {
+        const pct = Math.round((correctCount / m2Questions.length) * 100);
+        scoreBox.style.display = 'block';
+        scoreBox.innerHTML = '<div class="scoreNum">' + correctCount + ' / ' + m2Questions.length + ' (' + pct + '%)</div><p>' + 
+          (correctCount === m2Questions.length 
+            ? 'Excellent! You answered all questions correctly and mastered digital security fundamentals.' 
+            : 'Review the immediate corrective feedback highlighted above and choose the safer option to reach 100%.') + 
+          '</p>';
+        
+        if (correctCount === m2Questions.length) {
+          m2bCompleted = true;
+          updateGlobalProgress();
+        }
+      } else {
+        scoreBox.style.display = 'none';
+      }
+    }
+
+    function finishM2B() {
+      if (!m2bCompleted) {
+        toast('Please achieve 3/3 on the Knowledge Check before viewing final recommendations.');
+        return;
+      }
+      go('credits');
     }
   </script>
 </body>
